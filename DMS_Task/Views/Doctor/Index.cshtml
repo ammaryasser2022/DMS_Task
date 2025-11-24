@@ -1,0 +1,63 @@
+﻿
+
+ @model IEnumerable<Doctor>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<h2>Doctors</h2>
+<br />
+<br />
+<a asp-action="Create" asp-controller="Doctor" class="btn btn-primary mb-3">
+    Add Doctor
+</a>
+<br />
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Specialty</th>
+            <th>Clinic</th>
+            <th>Schedules</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doctor in Model)
+        {
+            <tr>
+                <td>@doctor.Name</td>
+                <td>@doctor.Specialty</td>
+                <td>@doctor.Clinic?.Name</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@doctor.Id" data-bs-toggle="dropdown" aria-expanded="false">
+                            Schedules
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton-@doctor.Id">
+                            @if (doctor.DoctorSchedules != null && doctor.DoctorSchedules.Any())
+                            {
+                                @foreach (var schedule in doctor.DoctorSchedules)
+                                {
+                                    <li class="dropdown-item">
+                                        @schedule.Day - @schedule.StartTime.ToString(@"hh\:mm") - @schedule.EndTime.ToString(@"hh\:mm")
+                                    </li>
+                                }
+                            }
+                            else
+                            {
+                                <li class="dropdown-item">No schedules</li>
+                            }
+                        </ul>
+                    </div>
+                </td>
+                <td>
+                    <a asp-controller="Schedule" asp-action="Create" asp-route-doctorId="@doctor.Id" class="btn btn-success">
+                        Add Schedule
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

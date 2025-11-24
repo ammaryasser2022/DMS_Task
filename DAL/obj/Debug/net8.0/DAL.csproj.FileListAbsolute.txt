@@ -1,0 +1,12 @@
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\bin\Debug\net8.0\DAL.deps.json
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\bin\Debug\net8.0\DAL.dll
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\bin\Debug\net8.0\DAL.pdb
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.csproj.AssemblyReference.cache
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.AssemblyInfoInputs.cache
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.AssemblyInfo.cs
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.csproj.CoreCompileInputs.cache
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.dll
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\refint\DAL.dll
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.pdb
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\ref\DAL.dll

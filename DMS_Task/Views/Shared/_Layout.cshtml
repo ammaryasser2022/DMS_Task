@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DMS_Task</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DMS_Task.styles.css" asp-append-version="true" />
+    <style>
+        /* Navbar custom colors and hover */
+        .navbar-custom {
+            background-color: #2C3E50;
+        }
+
+            .navbar-custom .nav-link {
+                color: #ECF0F1;
+            }
+
+                .navbar-custom .nav-link:hover {
+                    color: #1ABC9C;
+                }
+
+        /* Page content padding */
+        .content-wrapper {
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Flex container to keep footer at bottom -->
+    <div class="d-flex flex-column min-vh-100">
+
+        <!-- Header -->
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-custom navbar-dark shadow-sm">
+                <div class="container">
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">DMS_Task</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                            aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="mainNavbar">
+                        <ul class="navbar-nav ms-auto">
+                            <!-- Core pages (keep these for main navigation) -->
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            </li>
+                            <!-- Appointments dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="appointmentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Appointments
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="appointmentsDropdown">
+                                    <li>
+                                        <a class="dropdown-item" asp-area="" asp-controller="Secretary" asp-action="Index">View Appointments</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-area="" asp-controller="Secretary" asp-action="Create">Create Appointment</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Doctor" asp-action="Index">Doctors</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Clinic" asp-action="Index">Clinics</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main content -->
+        <main class="flex-fill container content-wrapper">
+            @RenderBody()
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-top footer text-muted mt-auto">
+            <div class="container">
+                &copy; 2025 - DMS_Task - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

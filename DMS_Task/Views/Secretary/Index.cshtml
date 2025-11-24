@@ -1,0 +1,46 @@
+﻿
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Booked appointments</h1>
+<br />
+
+
+@if (!string.IsNullOrEmpty((string)@TempData["Message"]))
+{
+<div class=" alert alert-success">
+
+    <p> @TempData["Message"] </p>
+
+</div>
+}
+
+@model IEnumerable<Appointment>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Patient Name</th>
+            <th>Doctor Name</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Patient.Name</td>
+                <td>@item.Doctor.Name</td>
+                <td>@item.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.StartTime.ToString(@"hh\:mm")</td>
+                <td>@item.EndTime.ToString(@"hh\:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-success mb-3">Book New Appointment</a> 
