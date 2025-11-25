@@ -3,16 +3,23 @@
     ViewData["Title"] = "Add Clinic";
 }
 
-<h2>Add Clinic</h2>
+<div class="container mt-4">
+    <h2 class="text-primary fw-bold mb-4">Add Clinic</h2>
 
-<form asp-action="Create" method="post">
-    <div class="form-group mb-2">
-        <label asp-for="Name"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
+    <form asp-action="Create" method="post" class="shadow-sm p-4 rounded bg-white">
+        <div class="form-group mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="Enter clinic name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
 
-    <button type="submit" class="btn btn-success mt-2">Save Clinic</button>
-    <a asp-action="Index" class="btn btn-secondary mt-2">Back</a>
-</form>
-
+        <div class="d-flex align-items-center">
+            <button type="submit" class="btn btn-success me-2">
+                <i class="bi bi-save"></i> Save Clinic
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+        </div>
+    </form>
+</div>

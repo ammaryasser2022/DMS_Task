@@ -4,11 +4,23 @@
     ViewData["Title"] = "Clinics";
 }
 
-<h2>Clinics</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary fw-bold">Clinics</h2>
+    <a asp-action="Create" class="btn btn-success shadow-sm">
+        <i class="bi bi-plus-circle"></i> Add Clinic
+    </a>
+</div>
 
+@if (!string.IsNullOrEmpty(TempData["Message"] as string))
+{
+    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
-<table class="table table-bordered table-striped">
-    <thead>
+<table class="table table-hover table-striped align-middle shadow-sm border">
+    <thead class="table-dark">
         <tr>
             <th>Name</th>
             <th>Doctors</th>
@@ -17,24 +29,31 @@
     <tbody>
         @foreach (var clinic in Model)
         {
+            var doctorCount = clinic.Doctors?.Count() ?? 0;
+
             <tr>
-                <td>@clinic.Name</td>
+                <td class="fw-semibold">@clinic.Name</td>
                 <td>
                     <div class="dropdown">
-                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownDoctors-@clinic.Id" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
                             View Doctors
+                            <span class="badge bg-primary">@doctorCount</span>
                         </button>
-                        <ul class="dropdown-menu" aria-labelledby="dropdownDoctors-@clinic.Id">
-                            @if (clinic.Doctors != null && clinic.Doctors.Any())
+
+                        <ul class="dropdown-menu shadow-lg p-2">
+                            @if (doctorCount > 0)
                             {
                                 @foreach (var doctor in clinic.Doctors)
                                 {
-                                    <li class="dropdown-item">@doctor.Name</li>
+                                    <li class="dropdown-item">
+                                        <i class="bi bi-person"></i>
+                                        @doctor.Name
+                                    </li>
                                 }
                             }
                             else
                             {
-                                <li class="dropdown-item">No doctors</li>
+                                <li class="dropdown-item text-muted">No doctors available</li>
                             }
                         </ul>
                     </div>
@@ -43,5 +62,3 @@
         }
     </tbody>
 </table>
-<br />
-<a asp-action="Create" class="btn btn-success mb-3">Add Clinic</a>

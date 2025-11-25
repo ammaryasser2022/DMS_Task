@@ -19,8 +19,15 @@ namespace DAL.Repositories
             _context = context;
         }
 
-      
-        // // 
-    
+
+        public override async Task<List<Patient>> GetAllAsync()
+        {
+            return await _context.Patients
+                                   .Include(p => p.Appointments)
+                                    .ThenInclude(a => a.Doctor)
+                                   .ToListAsync();
+        }
+
+     
     }
 }

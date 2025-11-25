@@ -10,3 +10,4 @@ C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.dll
 C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\refint\DAL.dll
 C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.pdb
 C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\ref\DAL.dll
+C:\Users\ammar\source\repos\DMS_Task Solution\DAL\obj\Debug\net8.0\DAL.sourcelink.json

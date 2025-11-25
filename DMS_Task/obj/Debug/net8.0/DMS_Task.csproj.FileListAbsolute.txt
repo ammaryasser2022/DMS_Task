@@ -257,3 +257,4 @@ C:\Users\ammar\source\repos\DMS_Task Solution\DMS_Task\obj\Debug\net8.0\refint\D
 C:\Users\ammar\source\repos\DMS_Task Solution\DMS_Task\obj\Debug\net8.0\DMS_Task.pdb
 C:\Users\ammar\source\repos\DMS_Task Solution\DMS_Task\obj\Debug\net8.0\DMS_Task.genruntimeconfig.cache
 C:\Users\ammar\source\repos\DMS_Task Solution\DMS_Task\obj\Debug\net8.0\ref\DMS_Task.dll
+C:\Users\ammar\source\repos\DMS_Task Solution\DMS_Task\obj\Debug\net8.0\DMS_Task.sourcelink.json

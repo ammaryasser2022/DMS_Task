@@ -1,46 +1,106 @@
-﻿
+﻿@model IEnumerable<Appointment>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Booked Appointments";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
 }
 
-<h1>Booked appointments</h1>
-<br />
+<div class="container mt-4">
 
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">Booked Appointments</h2>
 
-@if (!string.IsNullOrEmpty((string)@TempData["Message"]))
-{
-<div class=" alert alert-success">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Book New Appointment
+        </a>
+    </div>
 
-    <p> @TempData["Message"] </p>
+    @if (!string.IsNullOrEmpty(TempData["Message"] as string))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="get" class="mb-4 d-flex justify-content-start">
+        <div class="input-group" style="max-width: 400px;">
+            <input type="text"
+                   name="searchTerm"
+                   value="@ViewBag.SearchTerm"
+                   class="form-control rounded-start shadow-sm"
+                   placeholder="Search by Doctor or Patient" />
+            <button type="submit" class="btn btn-primary rounded-end shadow-sm d-flex align-items-center">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </form>
+
+    <table class="table table-hover table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient Name</th>
+                <th>Doctor Name</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Patient.Name</td>
+                        <td>@item.Doctor.Name</td>
+                        <td>@item.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.StartTime.ToString(@"hh\:mm")</td>
+                        <td>@item.EndTime.ToString(@"hh\:mm")</td>
+                      
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">
+                        No appointments found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @* Pagination *@
+    @if (totalPages > 1)
+    {
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+
+                @* Previous Page *@
+                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)" asp-route-searchTerm="@ViewBag.SearchTerm">Previous</a>
+                </li>
+
+                @* Page Numbers *@
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-searchTerm="@ViewBag.SearchTerm">@i</a>
+                    </li>
+                }
+
+                @* Next Page *@
+                <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)" asp-route-searchTerm="@ViewBag.SearchTerm">Next</a>
+                </li>
+
+            </ul>
+        </nav>
+    }
 
 </div>
-}
-
-@model IEnumerable<Appointment>
-
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>Patient Name</th>
-            <th>Doctor Name</th>
-            <th>Date</th>
-            <th>Start Time</th>
-            <th>End Time</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.Patient.Name</td>
-                <td>@item.Doctor.Name</td>
-                <td>@item.AppointmentDate.ToString("yyyy-MM-dd")</td>
-                <td>@item.StartTime.ToString(@"hh\:mm")</td>
-                <td>@item.EndTime.ToString(@"hh\:mm")</td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-<a asp-action="Create" class="btn btn-success mb-3">Book New Appointment</a> 

@@ -25,9 +25,23 @@ namespace DMS_Task.Controllers
         }
 
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string searchTerm, int page = 1)
         {
-            var appointments = await _appointmentService.GetAllAsync();
+            int pageSize = 10;
+
+            ViewBag.CurrentPage = page;
+            ViewBag.PageSize = pageSize;
+
+            ViewBag.SearchTerm = searchTerm;
+
+            // number appointmnts in Db
+            //var totalAppointments = (await _appointmentService.GetAllAsync()).Count;
+            //number appointmnts After Search
+            var totalAppointments = (await _appointmentService.GetCountAsync(searchTerm));
+            ViewBag.TotalPages = (int)Math.Ceiling(totalAppointments / (double)pageSize);
+
+            var appointments = await _appointmentService.GetPagedAsync(page, pageSize, searchTerm);
+
             return View(appointments);
         }
 
@@ -90,6 +104,8 @@ namespace DMS_Task.Controllers
             return RedirectToAction("Index");
         }
 
+
+       
 
 
     }

@@ -3,73 +3,75 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Create Appointment</h1>
+<h1 class="mb-4 text-primary">Create Appointment</h1>
 
+@*
+    Old Doctors SelectList (Kept as comment)
+    @{
+        var doctors = new SelectList(ViewData["Doctors"] as IEnumerable<Doctor>, nameof(Doctor.Id), nameof(Department.Name));
+    }
+*@
 
-@* 
-@{
-    var doctors = new SelectList(ViewData["Doctors"] as IEnumerable<Doctor>, nameof(Doctor.Id), nameof(Department.Name));
-}
- *@
+@*
+    Validation Summary (Kept as comment)
+    @if (!ViewData.ModelState.IsValid)
+    {
+        @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
+    }
+*@
 
-@* @if (!ViewData.ModelState.IsValid)
-{
-    @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
-} *@
-<form asp-action="Create" method="post">
+<form asp-action="Create" method="post" class="card p-4 shadow-sm">
 
-    <div class="form-group">
-        <label asp-for="PatientName"></label>
-        <input asp-for="PatientName" class="form-control" />
-        <span asp-validation-for="PatientName" class="text-danger"></span>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="PatientName" class="form-label"></label>
+            <input asp-for="PatientName" class="form-control" placeholder="Full Name" />
+            <span asp-validation-for="PatientName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="PatientBirthDate" class="form-label"></label>
+            <input asp-for="PatientBirthDate" type="date" class="form-control" />
+            <span asp-validation-for="PatientBirthDate" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-12 mb-3">
+            <label asp-for="PatientAddress" class="form-label"></label>
+            <input asp-for="PatientAddress" class="form-control"
+                   placeholder="123-Street-City-Country" />
+            <span asp-validation-for="PatientAddress" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="DoctorId" class="form-label"></label>
+            <select asp-for="DoctorId" class="form-control"
+                    asp-items="@(new SelectList(ViewBag.Doctors, "Id", "Name"))">
+                <option value="">Select Doctor</option>
+            </select>
+            <span asp-validation-for="DoctorId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="AppointmentDate" class="form-label"></label>
+            <input asp-for="AppointmentDate" type="date" class="form-control" />
+            <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <label asp-for="StartTime" class="form-label">Available Slots</label>
+            <select asp-for="StartTime" id="slotsDropdown" class="form-control">
+                <option value="">Select Available Slot</option>
+            </select>
+            <span asp-validation-for="StartTime" class="text-danger"></span>
+        </div>
     </div>
-    <br />
-    <div class="form-group">
-        <label asp-for="PatientBirthDate"></label>
-        <input asp-for="PatientBirthDate" type="date" class="form-control" />
-        <span asp-validation-for="PatientBirthDate" class="text-danger"></span>
-    </div>
-    <br />
-    <div class="form-group">
-        <label asp-for="PatientAddress"></label>
-        <input asp-for="PatientAddress" class="form-control"
-               placeholder="123-Street-City-Country" />
-        <span asp-validation-for="PatientAddress" class="text-danger"></span>
-    </div>
-    <br />
-    <div class="form-group">
-        <label asp-for="DoctorId"></label>
-        <select asp-for="DoctorId" class="form-control"
-                asp-items="@(new SelectList(ViewBag.Doctors, "Id", "Name"))">
-            <option value="">Select Doctor</option>
-        </select>
-        <span asp-validation-for="DoctorId" class="text-danger"></span>
-    </div>
-    <br />
-    <div class="form-group">
-        <label asp-for="AppointmentDate"></label>
-        <input asp-for="AppointmentDate" type="date" class="form-control" />
-        <span asp-validation-for="AppointmentDate" class="text-danger"></span>
-    </div>
-    <br />
-    <div class="form-group">
-        <label asp-for="StartTime"></label>
-        <select asp-for="StartTime" id="slotsDropdown" class="form-control">
-            <option value="">Select Available Slot</option>
-        </select>
-        <span asp-validation-for="StartTime" class="text-danger"></span>
-    </div>
- 
+
     <div class="mt-3">
-        <button type="submit" class="btn btn-primary">Save Appointment</button>
-        <a asp-controller="Secretary" asp-action="Index" class="btn btn-secondary ms-2">Back</a>
+        <button type="submit" class="btn btn-primary px-4">Save Appointment</button>
+        <a asp-controller="Secretary" asp-action="Index" class="btn btn-secondary ms-2 px-4">Back</a>
     </div>
 
 </form>
-
-
-
-
 
 @section Scripts {
     <script>
@@ -84,6 +86,7 @@
                         url: "/Secretary/GetFreeSlots",
                         type: "GET",
                         data: { doctorId: doctorId, date: date },
+
                         success: function (slots) {
                             let dropdown = $("#slotsDropdown");
                             dropdown.empty();
@@ -98,6 +101,7 @@
                                 });
                             }
                         },
+
                         error: function (err) {
                             console.log("Error loading slots:", err);
                         }
@@ -105,12 +109,12 @@
                 }
             }
 
+            // Trigger slot reload on change
             $("#DoctorId").change(loadSlots);
             $("#AppointmentDate").change(loadSlots);
 
+            // Load on first page load
             loadSlots();
         });
     </script>
 }
-
-

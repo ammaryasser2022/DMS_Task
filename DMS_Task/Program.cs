@@ -58,7 +58,7 @@ namespace DMS_Task
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+                pattern: "{controller=Secretary}/{action=Index}/{id?}");
 
             app.Run();
         }

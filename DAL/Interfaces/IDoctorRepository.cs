@@ -7,12 +7,12 @@ using DAL.Models;
 
 namespace DAL.Interfaces
 {
-    public interface IDoctorRepository
+    public interface IDoctorRepository :IGenericRepository<Doctor>
     {
-        Task<List<Doctor>> GetAllAsync();
-        Task<Doctor> GetByIdAsync(int id);
+        //Task<List<Doctor>> GetAllAsync();
+       // Task<Doctor> GetByIdAsync(int id);
 
-        public Task AddAsync(Doctor doctor);
+       // public Task AddAsync(Doctor doctor);
 
     }
 }

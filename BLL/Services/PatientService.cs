@@ -22,7 +22,7 @@ namespace BLL.Services
         {
             return await _patientRepo.GetAllAsync();
         }
-
+    
         public async Task<Patient> AddPatientAsync(Patient patient)
         {
             await _patientRepo.AddAsync(patient);

@@ -73,7 +73,7 @@ namespace DMS_Task.Controllers
                 ModelState.AddModelError(result.Field, result.Message);
                 return View(model);
             }
-
+            TempData["Message"] = "Schedule Added";
             return RedirectToAction("Index", "Doctor");
         }
     }

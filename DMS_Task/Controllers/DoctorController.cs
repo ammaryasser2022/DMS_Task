@@ -60,6 +60,7 @@ namespace DMS_Task.Controllers
             };
 
             await _doctorService.AddDoctorAsync(doctor);
+            TempData["Message"] = "Doctor Added";
             return RedirectToAction("Index");
         }
 

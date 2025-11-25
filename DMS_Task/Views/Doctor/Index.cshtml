@@ -1,60 +1,80 @@
-﻿
-
- @model IEnumerable<Doctor>
+﻿@model IEnumerable<Doctor>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Doctors";
 }
-<h2>Doctors</h2>
-<br />
-<br />
-<a asp-action="Create" asp-controller="Doctor" class="btn btn-primary mb-3">
-    Add Doctor
-</a>
-<br />
 
-<table class="table table-bordered table-striped">
-    <thead>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary fw-bold">Doctors</h2>
+
+    <a asp-action="Create" asp-controller="Doctor" class="btn btn-primary shadow-sm">
+        <i class="bi bi-plus-circle"></i> Add Doctor
+    </a>
+</div>
+
+@if (!string.IsNullOrEmpty(TempData["Message"] as string))
+{
+    <div class="alert alert-success alert-dismissible fade show shadow" role="alert">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<table class="table table-hover table-striped align-middle shadow-sm border">
+    <thead class="table-dark">
         <tr>
             <th>Name</th>
             <th>Specialty</th>
             <th>Clinic</th>
             <th>Schedules</th>
-            <th>Action</th>
+            <th style="width: 150px;">Action</th>
         </tr>
     </thead>
     <tbody>
         @foreach (var doctor in Model)
         {
+            var scheduleCount = doctor.DoctorSchedules?.Count() ?? 0;
+
             <tr>
-                <td>@doctor.Name</td>
+                <td class="fw-semibold">@doctor.Name</td>
                 <td>@doctor.Specialty</td>
                 <td>@doctor.Clinic?.Name</td>
+
                 <td>
                     <div class="dropdown">
-                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@doctor.Id" data-bs-toggle="dropdown" aria-expanded="false">
-                            Schedules
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            View Schedules 
+                            <span class="badge bg-primary">@scheduleCount</span>
                         </button>
-                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton-@doctor.Id">
-                            @if (doctor.DoctorSchedules != null && doctor.DoctorSchedules.Any())
+
+                        <ul class="dropdown-menu shadow-lg p-2">
+                            @if (scheduleCount > 0)
                             {
                                 @foreach (var schedule in doctor.DoctorSchedules)
                                 {
                                     <li class="dropdown-item">
-                                        @schedule.Day - @schedule.StartTime.ToString(@"hh\:mm") - @schedule.EndTime.ToString(@"hh\:mm")
+                                        <i class="bi bi-clock"></i>
+                                        <strong>@schedule.Day:</strong>
+                                        @schedule.StartTime.ToString(@"hh\:mm")
+                                        -
+                                        @schedule.EndTime.ToString(@"hh\:mm")
                                     </li>
                                 }
                             }
                             else
                             {
-                                <li class="dropdown-item">No schedules</li>
+                                <li class="dropdown-item text-muted">No schedules available</li>
                             }
                         </ul>
                     </div>
                 </td>
+
                 <td>
-                    <a asp-controller="Schedule" asp-action="Create" asp-route-doctorId="@doctor.Id" class="btn btn-success">
-                        Add Schedule
+                    <a asp-controller="Schedule"
+                       asp-action="Create"
+                       asp-route-doctorId="@doctor.Id"
+                       class="btn btn-success btn-sm shadow">
+                        <i class="bi bi-calendar-plus"></i> Add Schedule
                     </a>
                 </td>
             </tr>

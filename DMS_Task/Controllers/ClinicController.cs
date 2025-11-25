@@ -43,6 +43,7 @@ namespace DMS_Task.Controllers
             };
 
             await _clinicService.AddClinicAsync(clinic);
+            TempData["Message"] = "Clinic Added";
             return RedirectToAction("Index");
         }
     }

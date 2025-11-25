@@ -7,10 +7,10 @@ using DAL.Models;
 
 namespace DAL.Interfaces
 {
-    public interface IScheduleRepository
+    public interface IScheduleRepository :IGenericRepository<DoctorSchedule>
     {
-        public Task AddAsync(DoctorSchedule schedule);
-        public Task<List<DoctorSchedule>> GetByDoctorIdAsync(int doctorId);
+        //public Task AddAsync(DoctorSchedule schedule);
+        //public Task<List<DoctorSchedule>> GetByDoctorIdAsync(int doctorId);
 
 
 

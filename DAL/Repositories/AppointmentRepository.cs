@@ -28,7 +28,39 @@ namespace DAL.Repositories
                 .ToListAsync();
         }
 
+        // Pagination and search
+        public async Task<List<Appointment>> GetPagedAsync(int pageNumber, int pageSize, string searchTerm)
+        {
+            var query = _context.Appointments
+                            .Include(a => a.Doctor)
+                            .Include(a => a.Patient)
+                            .AsQueryable();
 
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                query = query.Where(a => a.Doctor.Name.Contains(searchTerm)
+                                      || a.Patient.Name.Contains(searchTerm));
+            }
+
+            return await query
+                .OrderBy(a => a.StartTime)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+        }
+
+        public async Task<int> GetCountAsync(string searchTerm)
+        {
+            var query = _context.Appointments.AsQueryable();
+
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                query = query.Where(a => a.Doctor.Name.Contains(searchTerm)
+                                      || a.Patient.Name.Contains(searchTerm));
+            }
+
+            return await query.CountAsync();
+        }
         public async Task<List<Appointment>> GetAppointmentsByDoctorAndDateAsync(int doctorId, DateOnly date)
         {
             return await _context.Appointments
